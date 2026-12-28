@@ -18,22 +18,13 @@ project reaches someone who would like to use it.
 // THIS IS A SIMPLE VERSION
 
 #include <bits/stdc++.h>
+#include "lib/generator.hpp"
 #include <iostream>
 
 int main() {
-    int height, width;
-    std::cout << "Enter height and width of the grid (space-separated): ";
-    std::cin >> height >> width;
-    std::vector<std::string> grid(height, std::string(width, '0'));
-
-    // Generating the grid.
-    // 0 means healthy cells, # means infected cells.
-
-    for (int i = 0; i < height; i++){
-        for (int j = 0; j < width; j++){
-            grid[i][j] = '0';
-        }
-    }
-
+    int h, w;
+    std::cout << "Enter the height and width of the grid (space-separated): ";
+    std::cin >> h >> w;
+    std::vector<std::string> grid = generate_grid(h, w);
     return 0;
 }
