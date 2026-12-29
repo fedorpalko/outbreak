@@ -26,6 +26,7 @@ int main() {
     std::cout << "Enter the height and width of the grid (space-separated): ";
     std::cin >> h >> w;
     std::vector<std::string> grid = generate_grid(h, w);
+    implantSickCell(grid, h, w);
     printGrid(grid, h, w);
     return 0;
 }

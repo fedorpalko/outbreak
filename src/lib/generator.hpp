@@ -1,3 +1,6 @@
+#include <vector>
+#include <random>
+
 std::vector<std::string> generate_grid(int height, int width) {
     std::vector<std::string> grid(height, std::string(width, '0'));
 
@@ -11,6 +14,15 @@ std::vector<std::string> generate_grid(int height, int width) {
     }
 
     return grid;
+}
+
+void implantSickCell(std::vector<std::string>& grid, int h, int w) {
+  std::random_device rd;
+  std::mt19937 gen(rd()); 
+  std::uniform_int_distribution<> height(0, h);
+  std::uniform_int_distribution<> width(0, w);
+
+  grid[height(gen)][width(gen)] = '#';
 }
 
 void printGrid(std::vector<std::string>& grid, int h, int w){
