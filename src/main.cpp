@@ -36,7 +36,7 @@ int main() {
     std::cout << "Enter the height and width of the grid (space-separated): ";
     std::cin >> h >> w;
     if (h < 1 || w < 1){
-      std::cout << "\nHeight and weight must be above 0. Aborting simulation...";
+      std::cout << "\nHeight and width must be above 0. Aborting simulation...";
       return 1;
     }
 
@@ -48,12 +48,10 @@ int main() {
     std::this_thread::sleep_for(std::chrono::seconds(1));
     std::cout << "Running infection spreading simulation for " << spreads << " spreads..." << "\n";
     for (int i = 0; i < spreads; i++){
+      std::cout << "Spread " << i+1 << ":" << "\n";
+      printGrid(grid, h, w);
       spreadInfection(grid, h, w); 
     }
-    std::this_thread::sleep_for(std::chrono::seconds(1));
-    std::cout << "Printing the final result (# means sick cells, 0 means healthy)..." << "\n\n";
-    std::this_thread::sleep_for(std::chrono::seconds(1));
-    printGrid(grid, h, w);
     
     return 0;
 }
