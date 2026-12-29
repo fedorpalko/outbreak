@@ -2,7 +2,7 @@
 #include <vector>
 #include <random>
 
-std::vector<std::string> generate_grid(int height, int width) {
+std::vector<std::string> generateGrid(int height, int width) {
     std::vector<std::string> grid(height, std::string(width, '0'));
 
     // Generating the grid.
