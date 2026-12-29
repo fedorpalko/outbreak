@@ -30,28 +30,30 @@ int main() {
     std::cin >> spreads;
     if (spreads < 1){
       std::cout << "\nYou need to run the simulation at least once. Aborting simulation...";
+      return 1;
     }
     int h, w;
     std::cout << "Enter the height and width of the grid (space-separated): ";
     std::cin >> h >> w;
     if (h < 1 || w < 1){
       std::cout << "\nHeight and weight must be above 0. Aborting simulation...";
+      return 1;
     }
-    else {
-      std::cout << "Generating grid..." << "\n";
-      std::vector<std::string> grid = generateGrid(h, w);
-      std::this_thread::sleep_for(std::chrono::seconds(1));
-      std::cout << "Implanting the first sick cell..." << "\n";
-      implantSickCell(grid, h, w);
-      std::this_thread::sleep_for(std::chrono::seconds(1));
-      std::cout << "Running infection spreading simulation for " << spreads << " spreads..." << "\n";
-      for (int i = 0; i < spreads; i++){
-        spreadInfection(grid, h, w); 
-      }
-      std::this_thread::sleep_for(std::chrono::seconds(1));
-      std::cout << "Printing the final result (# means sick cells, 0 means healthy)..." << "\n\n";
-      std::this_thread::sleep_for(std::chrono::seconds(1));
-      printGrid(grid, h, w);
+
+    std::cout << "Generating grid..." << "\n";
+    std::vector<std::string> grid = generateGrid(h, w);
+    std::this_thread::sleep_for(std::chrono::seconds(1));
+    std::cout << "Implanting the first sick cell..." << "\n";
+    implantSickCell(grid, h, w);
+    std::this_thread::sleep_for(std::chrono::seconds(1));
+    std::cout << "Running infection spreading simulation for " << spreads << " spreads..." << "\n";
+    for (int i = 0; i < spreads; i++){
+      spreadInfection(grid, h, w); 
     }
+    std::this_thread::sleep_for(std::chrono::seconds(1));
+    std::cout << "Printing the final result (# means sick cells, 0 means healthy)..." << "\n\n";
+    std::this_thread::sleep_for(std::chrono::seconds(1));
+    printGrid(grid, h, w);
+    
     return 0;
 }
