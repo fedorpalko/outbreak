@@ -53,11 +53,12 @@ int main() {
     std::cout << "Implanting the first sick cell..." << "\n";
     implantSickCell(grid, h, w);
     std::this_thread::sleep_for(std::chrono::seconds(1));
+    printGrid(grid, h, w);
     std::cout << "Running infection spreading simulation for " << spreads << " spreads..." << "\n";
     for (int i = 0; i < spreads; i++){
       std::cout << "Spread " << i+1 << ":" << "\n";
-      printGrid(grid, h, w);
       spreadInfection(grid, h, w, spreadChance); 
+      printGrid(grid, h, w);
     }
     
     return 0;
