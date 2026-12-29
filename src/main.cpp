@@ -20,6 +20,7 @@ project reaches someone who would like to use it.
 #include <bits/stdc++.h>
 #include "lib/generator.hpp"
 #include "lib/spread.hpp"
+#include "lib/virus.hpp"
 #include <iostream>
 #include <thread>
 #include <chrono>
