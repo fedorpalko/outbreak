@@ -32,6 +32,13 @@ int main() {
       std::cout << "\nYou need to run the simulation at least once. Aborting simulation...";
       return 1;
     }
+    double spreadChance;
+    std::cout << "Enter the chance of infection spreading (0.0 - 1.0): ";
+    std::cin >> spreadChance;
+    if (spreadChance < 0 || spreadChance > 1){
+      std::cout << "\nThe chance must be between 0-1. Aborting simulation...";
+      return 1;
+    }
     int h, w;
     std::cout << "Enter the height and width of the grid (space-separated): ";
     std::cin >> h >> w;
@@ -50,7 +57,7 @@ int main() {
     for (int i = 0; i < spreads; i++){
       std::cout << "Spread " << i+1 << ":" << "\n";
       printGrid(grid, h, w);
-      spreadInfection(grid, h, w); 
+      spreadInfection(grid, h, w, spreadChance); 
     }
     
     return 0;
