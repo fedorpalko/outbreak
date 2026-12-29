@@ -12,3 +12,12 @@ std::vector<std::string> generate_grid(int height, int width) {
 
     return grid;
 }
+
+void printGrid(std::vector<std::string>& grid, int h, int w){
+  for (int i = 0; i < h; i++){
+    for (int j = 0; j < w; j++){
+      std::cout << grid[i][j] << " ";
+    }
+    std::cout << "\n";
+  }
+}
