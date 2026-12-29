@@ -19,14 +19,12 @@ project reaches someone who would like to use it.
 
 #include <bits/stdc++.h>
 #include "lib/generator.hpp"
+#include "lib/spread.hpp"
 #include <iostream>
 
 int main() {
     int h, w;
     std::cout << "Enter the height and width of the grid (space-separated): ";
     std::cin >> h >> w;
-    std::vector<std::string> grid = generate_grid(h, w);
-    implantSickCell(grid, h, w);
-    printGrid(grid, h, w);
     return 0;
 }

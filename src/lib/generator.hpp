@@ -1,3 +1,4 @@
+#pragma once
 #include <vector>
 #include <random>
 
@@ -19,8 +20,8 @@ std::vector<std::string> generate_grid(int height, int width) {
 void implantSickCell(std::vector<std::string>& grid, int h, int w) {
   std::random_device rd;
   std::mt19937 gen(rd()); 
-  std::uniform_int_distribution<> height(0, h);
-  std::uniform_int_distribution<> width(0, w);
+  std::uniform_int_distribution<> height(0, h-1);
+  std::uniform_int_distribution<> width(0, w-1);
 
   grid[height(gen)][width(gen)] = '#';
 }
