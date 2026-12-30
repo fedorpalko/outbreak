@@ -88,13 +88,14 @@ int main() {
     */
     std::cout << "Running infection spreading simulation for " << spreads << " spreads..." << "\n";
     for (int i = 0; i < spreads; i++){
-      if (i > 0){
-        runRecoveryCycle(grid, treatability, h, w, gen);
-      }
       std::cout << "Spread " << i+1 << ":" << "\n";
       mutate(spreadChance, mutationChance, treatability, gen);
       spreadInfection(grid, h, w, spreadChance, gen); 
       printGrid(grid, h, w);
+
+      if (i > 0){
+        runRecoveryCycle(grid, treatability, h, w, gen);
+      }
     }
     
     return 0;
