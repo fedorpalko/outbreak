@@ -3,9 +3,7 @@
 #include <vector>
 #include <random>
 
-void spreadInfection(std::vector<std::string>& grid, int h, int w, double spreadChance){
-    std::random_device rd;
-    std::mt19937 gen(rd());
+void spreadInfection(std::vector<std::string>& grid, int h, int w, double spreadChance, std::mt19937& gen){
     std::bernoulli_distribution dist(spreadChance);
 
     std::vector<std::string> next = grid;

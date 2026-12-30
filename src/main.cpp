@@ -22,52 +22,52 @@ project reaches someone who would like to use it.
 #include "lib/spread.hpp"
 #include "lib/virus.hpp"
 #include <iostream>
+#include <random>
 #include <thread>
 #include <chrono>
 
 int main() {
     int spreads;
     std::cout << "Enter amount of spreads (occurrences, where an infection spreads): ";
-    std::cin >> spreads;
-    if (spreads < 1){
+    if (!(std::cin >> spreads) || spreads < 1){
       std::cout << "\nYou need to run the simulation at least once. Aborting simulation...";
       return 1;
     }
     double spreadChance;
     std::cout << "Enter the chance of the infection spreading (0.0 - 1.0): ";
-    std::cin >> spreadChance;
-    if (spreadChance < 0 || spreadChance > 1){
+    if (!(std::cin >> spreadChance) || spreadChance < 0 || spreadChance > 1){
       std::cout << "\nThe chance must be between 0-1. Aborting simulation...";
       return 1;
     }
 
     double mutationChance;
     std::cout << "Enter the chance of a virus mutating before each spread (0.0 - 1.0): ";
-    std::cin >> mutationChance;
-    if (mutationChance < 0 || mutationChance > 1){
+    if (!(std::cin >> mutationChance) || mutationChance < 0 || mutationChance > 1){
       std::cout << "\nThe mutation chance must be between 0-1. Aborting simulation...";
       return 1;
     }
     int h, w;
     std::cout << "Enter the height and width of the grid (space-separated): ";
-    std::cin >> h >> w;
-    if (h < 1 || w < 1){
+    if (!(std::cin >> h >> w) || h < 1 || w < 1){
       std::cout << "\nHeight and width must be above 0. Aborting simulation...";
       return 1;
     }
+
+    std::random_device rd;
+    std::mt19937 gen(rd());
 
     std::cout << "Generating grid..." << "\n";
     std::vector<std::string> grid = generateGrid(h, w);
     std::this_thread::sleep_for(std::chrono::seconds(1));
     std::cout << "Implanting the first sick cell..." << "\n";
-    implantSickCell(grid, h, w);
+    implantSickCell(grid, h, w, gen);
     std::this_thread::sleep_for(std::chrono::seconds(1));
     printGrid(grid, h, w);
     std::cout << "Running infection spreading simulation for " << spreads << " spreads..." << "\n";
     for (int i = 0; i < spreads; i++){
       std::cout << "Spread " << i+1 << ":" << "\n";
-      mutate(spreadChance, mutationChance);
-      spreadInfection(grid, h, w, spreadChance); 
+      mutate(spreadChance, mutationChance, gen);
+      spreadInfection(grid, h, w, spreadChance, gen); 
       printGrid(grid, h, w);
     }
     
