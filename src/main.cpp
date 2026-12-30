@@ -46,6 +46,14 @@ int main() {
       std::cout << "\nThe mutation chance must be between 0-1. Aborting simulation...";
       return 1;
     }
+
+    double treatability;
+    std::cout << "Enter the treatability level, the higher, the easier it is to treat (0.0 - 1.0): ";
+    if (!(std::cin >> treatability) || treatability < 0 || treatability > 1){
+      std::cout << "\nThe treatability must be between 0-1. Aborting simulation...";
+      return 1;
+    }
+
     int h, w;
     std::cout << "Enter the height and width of the grid (space-separated): ";
     if (!(std::cin >> h >> w) || h < 1 || w < 1){
@@ -65,8 +73,11 @@ int main() {
     printGrid(grid, h, w);
     std::cout << "Running infection spreading simulation for " << spreads << " spreads..." << "\n";
     for (int i = 0; i < spreads; i++){
+      if (i > 0){
+        runRecoveryCycle(grid, treatability, h, w, gen);
+      }
       std::cout << "Spread " << i+1 << ":" << "\n";
-      mutate(spreadChance, mutationChance, gen);
+      mutate(spreadChance, mutationChance, treatability, gen);
       spreadInfection(grid, h, w, spreadChance, gen); 
       printGrid(grid, h, w);
     }
