@@ -27,12 +27,16 @@ project reaches someone who would like to use it.
 #include <chrono>
 
 int main() {
+  
+    // Spreads
     int spreads;
     std::cout << "Enter amount of spreads (occurrences, where an infection spreads): ";
     if (!(std::cin >> spreads) || spreads < 1){
       std::cout << "\nYou need to run the simulation at least once. Aborting simulation...";
       return 1;
     }
+
+    // Spread chance
     double spreadChance;
     std::cout << "Enter the chance of the infection spreading (0.0 - 1.0): ";
     if (!(std::cin >> spreadChance) || spreadChance < 0 || spreadChance > 1){
@@ -40,6 +44,7 @@ int main() {
       return 1;
     }
 
+    // Mutation chance
     double mutationChance;
     std::cout << "Enter the chance of a virus mutating before each spread (0.0 - 1.0): ";
     if (!(std::cin >> mutationChance) || mutationChance < 0 || mutationChance > 1){
@@ -47,6 +52,7 @@ int main() {
       return 1;
     }
 
+    // Treatability
     double treatability;
     std::cout << "Enter the treatability level, the higher, the easier it is to treat (0.0 - 1.0): ";
     if (!(std::cin >> treatability) || treatability < 0 || treatability > 1){
@@ -54,6 +60,7 @@ int main() {
       return 1;
     }
 
+    // Grid data
     int h, w;
     std::cout << "Enter the height and width of the grid (space-separated): ";
     if (!(std::cin >> h >> w) || h < 1 || w < 1){
@@ -61,9 +68,13 @@ int main() {
       return 1;
     }
 
+    // Randomness (DO NOT DELETE)
     std::random_device rd;
     std::mt19937 gen(rd());
 
+    /*
+    Simulation init...
+    */
     std::cout << "Generating grid..." << "\n";
     std::vector<std::string> grid = generateGrid(h, w);
     std::this_thread::sleep_for(std::chrono::seconds(1));
@@ -71,6 +82,10 @@ int main() {
     implantSickCell(grid, h, w, gen);
     std::this_thread::sleep_for(std::chrono::seconds(1));
     printGrid(grid, h, w);
+
+    /*
+    Core simulation flow
+    */
     std::cout << "Running infection spreading simulation for " << spreads << " spreads..." << "\n";
     for (int i = 0; i < spreads; i++){
       if (i > 0){
