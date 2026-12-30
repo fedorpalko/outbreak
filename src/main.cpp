@@ -34,10 +34,18 @@ int main() {
       return 1;
     }
     double spreadChance;
-    std::cout << "Enter the chance of infection spreading (0.0 - 1.0): ";
+    std::cout << "Enter the chance of the infection spreading (0.0 - 1.0): ";
     std::cin >> spreadChance;
     if (spreadChance < 0 || spreadChance > 1){
       std::cout << "\nThe chance must be between 0-1. Aborting simulation...";
+      return 1;
+    }
+
+    double mutationChance;
+    std::cout << "Enter the chance of a virus mutating before each spread (0.0 - 1.0): ";
+    std::cin >> mutationChance;
+    if (mutationChance < 0 || mutationChance > 1){
+      std::cout << "\nThe mutation chance must be between 0-1. Aborting simulation...";
       return 1;
     }
     int h, w;
@@ -58,6 +66,7 @@ int main() {
     std::cout << "Running infection spreading simulation for " << spreads << " spreads..." << "\n";
     for (int i = 0; i < spreads; i++){
       std::cout << "Spread " << i+1 << ":" << "\n";
+      mutate(spreadChance, mutationChance);
       spreadInfection(grid, h, w, spreadChance); 
       printGrid(grid, h, w);
     }
