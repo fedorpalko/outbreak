@@ -6,8 +6,8 @@ It is not a game: no moves are made by the player.
 
 ## v1.0 (by 1 March 2027): usable and good looking
 
-- [ ] Coloured cells and coloured UI (ANSI codes)
-- [ ] Animation: clear the screen, redraw, short pause per day; final grid and
+- [X] Coloured cells and coloured UI (ANSI codes)
+- [1/2] Animation: clear the screen, redraw, short pause per day; final grid and
       stats stay visible at the end
 - [ ] Vaccines: susceptible cells become protected
 - [ ] Several infections seeded at once (same virus type)
