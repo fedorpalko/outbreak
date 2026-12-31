@@ -3,12 +3,21 @@
 
 inline void mutate(double& spreadChance, double mutationChance, double& treatability, std::mt19937& gen){
   std::bernoulli_distribution mdist(mutationChance);
+  std::uniform_real_distribution<double> pdist(0, 1);
   std::uniform_real_distribution<double> dist(0, 1-spreadChance);
   std::uniform_real_distribution<double> tdist(0, treatability);
+  std::uniform_real_distribution<double> bad_dist(0, spreadChance);
+  std::uniform_real_distribution<double> bad_tdist(0, 1-treatability);
 
   if (mdist(gen)){
-    spreadChance += dist(gen);
-    treatability -= tdist(gen);
+    if (pdist(gen)){
+      spreadChance += dist(gen);
+      treatability -= tdist(gen);
+    }
+    else {
+      spreadChance -= bad_dist(gen);
+      treatability += bad_tdist(gen);
+    }
   }
 }
 

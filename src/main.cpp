@@ -97,6 +97,28 @@ int main() {
         runRecoveryCycle(grid, treatability, h, w, gen);
       }
     }
+
+    int healthy = 0;
+    int infected = 0;
+    int recovered = 0;
+
+    for (int i = 0; i < h; i++){
+      for (int j = 0; j < w; j++){
+        if (grid[i][j] == '0'){
+          healthy++;
+        }
+        else if (grid[i][j] == '#'){
+          infected++;
+        }
+        else if (grid[i][j] == '+'){
+          recovered++;
+        }
+      }
+    }
+
+    std::cout << "\nInfected: " << infected << "\n";
+    std::cout << "Recovered: " << recovered << "\n";
+    std::cout << "Unexposed: " << healthy << "\n";
     
     return 0;
 }
