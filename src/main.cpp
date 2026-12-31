@@ -67,6 +67,14 @@ int main() {
       return 1;
     }
 
+    // Simulation speed;
+    double ss;
+    std::cout << "Enter the simulation advance speed in seconds (the time which the program sleeps before printing out the next day's grid, it can be decimal!): ";
+    if (!(std::cin >> ss) || ss <= 0){
+      std::cout << "\nThe simulation speed has to be more than zero.";
+      return 1;
+    }
+
     // Randomness (DO NOT DELETE)
     std::random_device rd;
     std::mt19937 gen(rd());
@@ -85,8 +93,12 @@ int main() {
     /*
     Core simulation flow
     */
-    std::cout << "Running infection spreading simulation for " << spreads << " spreads..." << "\n";
+    std::cout << "Running infection spreading simulation for " << spreads << " spreads... (HIT CTRL+C TO STOP IN CASE OF EMERGENCY)" << "\n";
     for (int i = 0; i < spreads; i++){
+      std::this_thread::sleep_for(std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::duration<double>(ss)));
+      for (int x = 0; x < 10000; x++){
+        std::cout << "\n";
+      }
       std::cout << "Spread " << i+1 << ":" << "\n";
       mutate(spreadChance, mutationChance, treatability, gen);
       spreadInfection(grid, h, w, spreadChance, gen); 

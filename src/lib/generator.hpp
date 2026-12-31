@@ -16,11 +16,18 @@ void implantSickCell(std::vector<std::string>& grid, int h, int w, std::mt19937&
   grid[height(gen)][width(gen)] = '#';
 }
 
-void printGrid(const std::vector<std::string>& grid, int h, int w){
-  for (int i = 0; i < h; i++){
-    for (int j = 0; j < w; j++){
-      std::cout << grid[i][j] << " ";
+void printGrid(const std::vector<std::string>& grid, int h, int w) {
+  for (int i = 0; i < h; i++) {
+    for (int j = 0; j < w; j++) {
+      char c = grid[i][j];
+      if (c == '0')
+        std::cout << "\033[33m" << c;  // yellow
+      else if (c == '+')
+        std::cout << "\033[32m" << c;  // green
+      else if (c == '#')
+        std::cout << "\033[31m" << c;  // red
+      std::cout << " ";
     }
-    std::cout << "\n";
+    std::cout << "\033[0m\n";          // reset at end of line
   }
-}
+}   
