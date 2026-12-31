@@ -1,10 +1,11 @@
 CXX = g++
 CXXFLAGS = -std=c++17 -Wall -Wextra -g
+HEADERS = $(wildcard src/lib/*.hpp)
 
-outbreak: src/main.cpp
-	$(CXX) $(CXXFLAGS) -o outbreak.out src/main.cpp
+outbreak.out: src/main.cpp $(HEADERS)
+	$(CXX) $(CXXFLAGS) -o $@ src/main.cpp
 
-run: outbreak
+run: outbreak.out
 	./outbreak.out
 
 clean:

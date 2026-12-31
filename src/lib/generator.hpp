@@ -14,7 +14,7 @@ void implantSickCell(std::vector<std::string>& grid, int h, int w, std::mt19937&
   grid[height(gen)][width(gen)] = '#';
 }
 
-void printGrid(std::vector<std::string>& grid, int h, int w){
+void printGrid(const std::vector<std::string>& grid, int h, int w){
   for (int i = 0; i < h; i++){
     for (int j = 0; j < w; j++){
       std::cout << grid[i][j] << " ";

@@ -17,7 +17,6 @@ project reaches someone who would like to use it.
 // THE FOLLOWING PROJECT IS UNDER CONSTRUCTION
 // THIS IS A SIMPLE VERSION
 
-#include <bits/stdc++.h>
 #include "lib/generator.hpp"
 #include "lib/spread.hpp"
 #include "lib/virus.hpp"
