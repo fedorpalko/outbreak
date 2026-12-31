@@ -1,6 +1,8 @@
 #pragma once
 #include <vector>
 #include <random>
+#include <iostream>
+#include <string>
 
 std::vector<std::string> generateGrid(int height, int width) {
     std::vector<std::string> grid(height, std::string(width, '0'));
