@@ -18,6 +18,7 @@ It is not a game: no moves are made by the player.
       unrealistic
 - [X] Builds from a fresh clone with no warnings
 - [ ] Tagged `v1.0` release
+- [ ] CLI flags contain error handling, a seed is an option
 
 Refactor early: turn the grid of `char` into a grid of `struct Cell` while the
 code is still small.
