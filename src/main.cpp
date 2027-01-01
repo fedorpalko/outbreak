@@ -93,7 +93,7 @@ int main(int argc, char* argv[]) {
     std::cout <<  " spreads with a spread chance of " << spreadChance;
     std::cout << ", a mutation chance of " << mutationChance;
     std::cout << ", a treatability of " << treatability;
-    std::cout << ", a grid sized << " << h << "x" << w;
+    std::cout << ", a grid sized " << h << "x" << w;
     std::cout << ", and a simulation speed of " << ss << " seconds per spread..." << "\n";
     std::this_thread::sleep_for(std::chrono::seconds(1));
     std::cout << "Simulation initialized." << "\n";
