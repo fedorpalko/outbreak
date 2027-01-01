@@ -111,9 +111,9 @@ int main(int argc, char* argv[]) {
     std::cout << "Running infection spreading simulation for " << spreads << " spreads... (HIT CTRL+C TO STOP IN CASE OF EMERGENCY)" << "\n";
     for (int i = 0; i < spreads; i++){
       std::this_thread::sleep_for(std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::duration<double>(ss)));
-      for (int x = 0; x < 10000; x++){
-        std::cout << "\n";
-      }
+      std::cout << "\033[2J"; // clear screen
+      std::cout << "\033[H";  // move cursor to top left
+      std::cout << "\033[K"; // clear line"
       std::cout << "Spread " << i+1 << ":" << "\n";
       mutate(spreadChance, mutationChance, treatability, gen);
       spreadInfection(grid, h, w, spreadChance, gen); 
