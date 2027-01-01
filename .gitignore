@@ -37,6 +37,7 @@
 *.exe
 *.out
 *.app
+outbreak*
 
 # Build directories
 [Bb]uild/

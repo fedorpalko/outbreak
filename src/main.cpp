@@ -25,55 +25,62 @@ project reaches someone who would like to use it.
 #include <thread>
 #include <chrono>
 
-int main() {
+int main(int argc, char* argv[]) {
   
-    // Spreads
     int spreads;
-    std::cout << "Enter amount of spreads (occurrences, where an infection spreads): ";
-    if (!(std::cin >> spreads) || spreads < 1){
-      std::cout << "\nYou need to run the simulation at least once. Aborting simulation...";
-      return 1;
-    }
-
-    // Spread chance
     double spreadChance;
-    std::cout << "Enter the chance of the infection spreading (0.0 - 1.0): ";
-    if (!(std::cin >> spreadChance) || spreadChance < 0 || spreadChance > 1){
-      std::cout << "\nThe chance must be between 0-1. Aborting simulation...";
-      return 1;
-    }
-
-    // Mutation chance
     double mutationChance;
-    std::cout << "Enter the chance of a virus mutating before each spread (0.0 - 1.0): ";
-    if (!(std::cin >> mutationChance) || mutationChance < 0 || mutationChance > 1){
-      std::cout << "\nThe mutation chance must be between 0-1. Aborting simulation...";
-      return 1;
-    }
-
-    // Treatability
     double treatability;
-    std::cout << "Enter the treatability level, the higher, the easier it is to treat (0.0 - 1.0): ";
-    if (!(std::cin >> treatability) || treatability < 0 || treatability > 1){
-      std::cout << "\nThe treatability must be between 0-1. Aborting simulation...";
-      return 1;
-    }
-
-    // Grid data
     int h, w;
-    std::cout << "Enter the height and width of the grid (space-separated): ";
-    if (!(std::cin >> h >> w) || h < 1 || w < 1){
-      std::cout << "\nHeight and width must be above 0. Aborting simulation...";
-      return 1;
+    double ss;
+
+    for (int i = 1; i < argc; i++){
+      std::string arg = argv[i];
+      if (arg == "-s" || arg == "--spreads"){
+        if (i + 1 < argc){
+          spreads = std::stoi(argv[i + 1]);
+          i++;
+        }
+      }
+      else if (arg == "-sc" || arg == "--spread-chance"){
+        if (i + 1 < argc){
+          spreadChance = std::stod(argv[i + 1]);
+          i++;
+        }
+
+      }
+      else if (arg == "-mc" || arg == "--mutation-chance"){
+        if (i + 1 < argc){
+          mutationChance = std::stod(argv[i + 1]);
+          i++;
+        }
+      }
+      else if (arg == "-t" || arg == "--treatability"){
+        if (i + 1 < argc){
+          treatability = std::stod(argv[i + 1]);
+          i++;
+        }
+      }
+      else if (arg == "-h" || arg == "--height"){
+        if (i + 1 < argc){
+          h = std::stoi(argv[i + 1]);
+          i++;
+        }
+      }
+      else if (arg == "-w" || arg == "--width"){
+        if (i + 1 < argc){
+          w = std::stoi(argv[i + 1]);
+          i++;
+        }
+      }
+      else if (arg == "-ss" || arg == "--simulation-speed"){
+        if (i + 1 < argc){
+          ss = std::stod(argv[i + 1]);
+          i++;
+        }
+      }
     }
 
-    // Simulation speed;
-    double ss;
-    std::cout << "Enter the simulation advance speed in seconds (the time which the program sleeps before printing out the next day's grid, it can be decimal!): ";
-    if (!(std::cin >> ss) || ss <= 0){
-      std::cout << "\nThe simulation speed has to be more than zero.";
-      return 1;
-    }
 
     // Randomness (DO NOT DELETE)
     std::random_device rd;
@@ -82,6 +89,14 @@ int main() {
     /*
     Simulation init...
     */
+    std::cout << "Initializing simulation for " << spreads;
+    std::cout <<  " spreads with a spread chance of " << spreadChance;
+    std::cout << ", a mutation chance of " << mutationChance;
+    std::cout << ", a treatability of " << treatability;
+    std::cout << ", a grid sized << " << h << "x" << w;
+    std::cout << ", and a simulation speed of " << ss << " seconds per spread..." << "\n";
+    std::this_thread::sleep_for(std::chrono::seconds(1));
+    std::cout << "Simulation initialized." << "\n";
     std::cout << "Generating grid..." << "\n";
     std::vector<std::string> grid = generateGrid(h, w);
     std::this_thread::sleep_for(std::chrono::seconds(1));

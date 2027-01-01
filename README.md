@@ -10,7 +10,20 @@
 
 **Installation**
 
-Outbreak provides a [Makefile](Makefile) for your own compilation. If you don't know how to use GNU Make, here's some information. In the terminal, run `make` to build the program, `make run` to build it and run it, `make clean` to delete it. Obviously you'll need to clone this repository beforehand and navigate to it inside your terminal.
+Outbreak provides a [Makefile](Makefile) for your own compilation. If you don't know how to use GNU Make, here's some information. In the terminal, run `make` to build the program, `make clean` to delete it. Obviously you'll need to clone this repository beforehand and navigate to it inside your terminal.
+
+**Usage**
+
+Here's how to execute the simulator.
+`./outbreak -s <SPREADS> -sc <SIM_CHANCE> -mc <MUT_CHANCE> -t <TREATABILITY> -h <HEIGHT> -w <WIDTH> -ss <SIM_SPEED>`
+
+So an example command looks like `./outbreak -s 100 -sc 0.5 -mc 0.5 -t 0.5 -h 50 -w 50 -ss 0.2`
+- spreads is an integer, minimum is 1
+- spread chance, mutation chance and treatability are real numbers from 0 to 1
+- height and width of the tissue in cells are integers
+- simulation speed is a real number entered in seconds
+
+> The program currently doesn't have infrastructure for error handling with CLI input, considering we've just switched to flags.
 
 **About the project**
 

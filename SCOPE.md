@@ -12,11 +12,11 @@ It is not a game: no moves are made by the player.
 - [ ] Vaccines: susceptible cells become protected
 - [ ] Several infections seeded at once (same virus type)
 - [ ] Fixed walls that nothing spreads through
-- [ ] Settings as command-line flags, including a seed
+- [X] Settings as command-line flags, including a seed
 - [ ] A few tests for spread and recovery
 - [ ] README with a GIF, how to run it, how the model works and where it is
       unrealistic
-- [ ] Builds from a fresh clone with no warnings
+- [X] Builds from a fresh clone with no warnings
 - [ ] Tagged `v1.0` release
 
 Refactor early: turn the grid of `char` into a grid of `struct Cell` while the
