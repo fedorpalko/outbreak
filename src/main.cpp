@@ -33,6 +33,7 @@ int main(int argc, char* argv[]) {
     double treatability;
     int h, w;
     double ss;
+    int susceptible = 0, infected = 0, recovered = 0;
 
     for (int i = 1; i < argc; i++){
       std::string arg = argv[i];
@@ -98,10 +99,10 @@ int main(int argc, char* argv[]) {
     std::this_thread::sleep_for(std::chrono::seconds(1));
     std::cout << "Simulation initialized." << "\n";
     std::cout << "Generating grid..." << "\n";
-    std::vector<std::string> grid = generateGrid(h, w);
+    std::vector<std::string> grid = generateGrid(h, w, susceptible);
     std::this_thread::sleep_for(std::chrono::seconds(1));
     std::cout << "Implanting the first sick cell..." << "\n";
-    implantSickCell(grid, h, w, gen);
+    implantSickCell(grid, h, w, gen, susceptible, infected);
     std::this_thread::sleep_for(std::chrono::seconds(1));
     printGrid(grid, h, w);
 
@@ -116,35 +117,24 @@ int main(int argc, char* argv[]) {
       std::cout << "\033[K"; // clear line"
       std::cout << "Spread " << i+1 << ":" << "\n";
       mutate(spreadChance, mutationChance, treatability, gen);
-      spreadInfection(grid, h, w, spreadChance, gen); 
-      printGrid(grid, h, w);
+      spreadInfection(grid, h, w, spreadChance, gen, susceptible, infected); 
+      
 
       if (i > 0){
-        runRecoveryCycle(grid, treatability, h, w, gen);
+        runRecoveryCycle(grid, treatability, h, w, gen, recovered, infected);
+      }
+
+      printGrid(grid, h, w);
+
+      if (infected == 0 || infected == h*w || susceptible == 0){
+        std::cout << "Simulation ended early due to no more infected cells or all cells being infected or for no more possible hosts existing." << "\n";
+        break;
       }
     }
 
-    int healthy = 0;
-    int infected = 0;
-    int recovered = 0;
-
-    for (int i = 0; i < h; i++){
-      for (int j = 0; j < w; j++){
-        if (grid[i][j] == '0'){
-          healthy++;
-        }
-        else if (grid[i][j] == '#'){
-          infected++;
-        }
-        else if (grid[i][j] == '+'){
-          recovered++;
-        }
-      }
-    }
-
-    std::cout << "\nInfected: " << infected << "\n";
+    std::cout << "\nSusceptible: " << susceptible << "\n";
+    std::cout << "Infected: " << infected << "\n";
     std::cout << "Recovered: " << recovered << "\n";
-    std::cout << "Unexposed: " << healthy << "\n";
     
     return 0;
 }

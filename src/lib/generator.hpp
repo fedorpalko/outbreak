@@ -4,16 +4,20 @@
 #include <iostream>
 #include <string>
 
-std::vector<std::string> generateGrid(int height, int width) {
+std::vector<std::string> generateGrid(int height, int width, int& susceptible) {
     std::vector<std::string> grid(height, std::string(width, '0'));
+    susceptible = height * width;
     return grid;
 }
 
-void implantSickCell(std::vector<std::string>& grid, int h, int w, std::mt19937& gen) {
+void implantSickCell(std::vector<std::string>& grid, int h, int w, std::mt19937& gen, int& susceptible, int& infected) {
   std::uniform_int_distribution<> height(0, h-1);
   std::uniform_int_distribution<> width(0, w-1);
 
   grid[height(gen)][width(gen)] = '#';
+  susceptible--;
+  infected++;
+
 }
 
 void printGrid(const std::vector<std::string>& grid, int h, int w) {

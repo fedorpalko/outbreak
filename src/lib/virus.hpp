@@ -21,13 +21,15 @@ inline void mutate(double& spreadChance, double mutationChance, double& treatabi
   }
 }
 
-void runRecoveryCycle(std::vector<std::string>& grid, double treatability, int h, int w, std::mt19937& gen){  
+void runRecoveryCycle(std::vector<std::string>& grid, double treatability, int h, int w, std::mt19937& gen, int& recovered, int& infected){
   for (int i = 0; i < h; i++){
     for (int j = 0; j < w; j++){
       if (grid[i][j] == '#'){
         std::bernoulli_distribution rdist(treatability);
         if (rdist(gen)){
           grid[i][j] = '+';
+          recovered++;
+          infected--;
         }
       }
     }
